@@ -4,7 +4,7 @@
     "outputDirectory": "src",
     "functions": {
         "src/server.mjs": {
-            "includeFiles": "node_modules/.pnpm/{patchright-core@*/node_modules/patchright-core/**,**/node_modules/{quickjs-wasi/**,header-generator/data_files/**}}"
+            "includeFiles": "node_modules/.pnpm/{patchright-core@*/node_modules/patchright-core/**,**/node_modules/{quickjs-wasi/quickjs.wasm,header-generator/data_files/{headers-order.json,browser-helper-file.json,input-network-definition.zip,header-network-definition.zip}}}"
         }
     },
     "rewrites": [

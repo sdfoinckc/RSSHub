@@ -22,6 +22,9 @@ overrides:
     # Vercel 打包 header-generator@3.0.0 时漏掉 data_files/headers-order.json，
     # 导致微博路由 ENOENT；钉回 2.1.90（数据文件随包发布）。
     header-generator: '2.1.90'
+    # pac-proxy-agent@9.1.1 走 quickjs-wasi@3，运行时 readFile 读 wasm，
+    # Vercel NFT 不追踪导致 ENOENT；9.1.0 用 quickjs-wasi@2 隐式加载，钉回。
+    pac-proxy-agent: '9.1.0'
     'cheerio>domhandler': '^6.0.1'
     'cheerio>domutils': '^4.0.2'
     'cheerio>parse5': '^8.1.0'

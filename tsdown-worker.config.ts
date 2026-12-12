@@ -60,6 +60,8 @@ function workerAliasPlugin(): TsdownPlugin {
 }
 
 const cifrante = createRequire(path.resolve('node_modules/teleproto/package.json')).resolve('cifrante');
+// The installed header-generator version; this fork pins 2.x for Vercel (pnpm-workspace.yaml overrides).
+const headerGeneratorVersion = JSON.parse(fs.readFileSync(path.join(path.dirname(createRequire(path.resolve('package.json')).resolve('header-generator')), 'package.json'), 'utf8')).version;
 const oxcParserWasm = createRequire(createRequire(path.resolve('package.json')).resolve('oxc-parser/package.json')).resolve('@oxc-parser/binding-wasm32-wasip1/wasm.wasm');
 
 // Wrangler uploads dist-worker as it is, one module per chunk (`no_bundle` in the Wrangler configs).
@@ -78,6 +80,54 @@ function vendorModulesPlugin(): TsdownPlugin {
         resolveId(source) {
             const vendorModule = vendorModules.find(({ matches }) => matches(source));
             return vendorModule ? { id: vendorModule.id, external: true } : null;
+        },
+    };
+}
+
+// header-generator requires these packages while it runs and reads its data files next to itself.
+// In the Worker the packages are only there when bundled, and the files are in /bundle (see `copy`).
+const headerGeneratorReplacements: Record<string, Array<[from: string, to: string]>> = {
+    'header-generator.js': [
+        ["require(fileURLToPath(import.meta.resolve('zod')))", 'zodModule'],
+        ["require('@apify/validations')", 'validationsModule'],
+        ['import.meta.dirname', "'/bundle'"],
+    ],
+    'utils.js': [["require('browserslist')", 'browserslist']],
+};
+const headerGeneratorImports: Record<string, string> = {
+    'header-generator.js': "import * as zodModule from 'zod'; import * as validationsModule from '@apify/validations';",
+    'utils.js': "import browserslist from 'browserslist';",
+};
+
+// This fork pins header-generator to 2.1.90 for Vercel (see pnpm-workspace.yaml overrides).
+// 2.x resolves its data_files through `__dirname` (defined as /bundle below) and does not import
+// zod/@apify/validations, so only the browserslist replacement applies. Keep the 3.x expectations
+// strict so upstream drift is still detected when the pin is dropped.
+const headerGeneratorMajor = Number(/^(\d+)/.exec(headerGeneratorVersion)?.[1]);
+const headerGeneratorReplacementsForVersion =
+    headerGeneratorMajor >= 3
+        ? headerGeneratorReplacements
+        : { 'utils.js': headerGeneratorReplacements['utils.js'] };
+const headerGeneratorImportsForVersion =
+    headerGeneratorMajor >= 3 ? headerGeneratorImports : { 'utils.js': headerGeneratorImports['utils.js'] };
+
+function headerGeneratorPlugin(): TsdownPlugin {
+    return {
+        name: 'worker-header-generator',
+        transform(code, id) {
+            const file = id.match(/\/node_modules\/header-generator\/([\w-]+\.js)$/)?.[1];
+            const replacements = file && headerGeneratorReplacementsForVersion[file];
+            if (!replacements) {
+                return null;
+            }
+            let result = code;
+            for (const [from, to] of replacements) {
+                if (!result.includes(from)) {
+                    throw new Error(`header-generator/${file} no longer contains ${from}, update tsdown-worker.config.ts`);
+                }
+                result = result.replaceAll(from, () => to);
+            }
+            return `${headerGeneratorImportsForVersion[file]}\n${result}`;
         },
     };
 }
@@ -106,7 +156,7 @@ export default defineConfig({
         __dirname: JSON.stringify('/bundle'),
         __filename: JSON.stringify('/worker/index.mjs'),
     },
-    plugins: [vendorModulesPlugin(), workerAliasPlugin()],
+    plugins: [vendorModulesPlugin(), workerAliasPlugin(), headerGeneratorPlugin()],
     alias: {
         // External dependencies that need Worker-compatible replacements
         'dotenv/config': path.resolve('./lib/shims/dotenv-config.ts'),

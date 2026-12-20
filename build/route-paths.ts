@@ -208,6 +208,8 @@ export type RoutePath =
   | `/amazon/kindle/software-updates`
   | `/amd/newsroom/:category?/:language?`
   | `/amd/press-releases/:language?`
+  | `/amis-outlook/market-monitor`
+  | `/amis-outlook/market-news-summary`
   | `/amz123/kx`
   | `/android/pixel-update-bulletin`
   | `/android/platform-tools-releases`
@@ -1137,6 +1139,7 @@ export type RoutePath =
   | `/etherscan/transactions/:address`
   | `/etoland/:bo_table`
   | `/eurogamer/:category?`
+  | `/europa/ercc/maps`
   | `/europapress/:category?`
   | `/europechinese/latest`
   | `/eventbrite/:region/:eventType?/:includePromoted?`
@@ -1171,6 +1174,7 @@ export type RoutePath =
   | `/fantia/user/:id`
   | `/fantube/r18/creator/:identifier`
   | `/fanxinzhui/`
+  | `/fanxinzhui/episodelist/:id`
   | `/farcaster/user/:username`
   | `/farmatters/:locale?`
   | `/farmatters/:type/:id/:locale?`
@@ -1185,6 +1189,7 @@ export type RoutePath =
   | `/fcbayern/news/:language?`
   | `/fda/cdrh/:titleOnly?`
   | `/fediverse/timeline/:account`
+  | `/feedtrade/weekly`
   | `/feng/forum/:id/:type?`
   | `/ff14/global/:lang/:type?`
   | `/ff14/zh/:type?`
@@ -1222,6 +1227,7 @@ export type RoutePath =
   | `/foresightnews/article`
   | `/foresightnews/column/:id`
   | `/foresightnews/news`
+  | `/foreverblog/feeds`
   | `/forklog/news`
   | `/fortnite/news/:options?`
   | `/fortunechina/:category?`
@@ -1574,6 +1580,7 @@ export type RoutePath =
   | `/gov/zj/zfcg/:code?`
   | `/govopendata/xinwenlianbo`
   | `/gq/news`
+  | `/gq/tw/:category/:subcategory?`
   | `/grainoil/:category/:id`
   | `/grand-challenge/challenges`
   | `/grand-challenge/user/:id`
@@ -1646,6 +1653,8 @@ export type RoutePath =
   | `/hbut/news/:type`
   | `/hbut/scs/:type`
   | `/hckrnews/:filter?`
+  | `/hdmuseum/exhibition/:type`
+  | `/hdmuseum/news/:type`
   | `/hdu/auto/:type?`
   | `/hdu/cs`
   | `/hdu/cs/pg`
@@ -1815,6 +1824,7 @@ export type RoutePath =
   | `/icity/imuseum/:city/:type?`
   | `/icourse163/newest`
   | `/idaily/:language?`
+  | `/idaily/today/:language?`
   | `/idolmaster/news/:routeParams?`
   | `/idolypride/news`
   | `/idownloadblog/`
@@ -2420,6 +2430,7 @@ export type RoutePath =
   | `/mymusicsheet/user/sheets/:username/:iso?/:freeOnly?`
   | `/mysql/release/:version?`
   | `/naceweb/blog/:sort?`
+  | `/nahs/jcyj/:category?`
   | `/namoc/zhanlan`
   | `/nanhua/index-research/:category?`
   | `/nanhua/report/:type1/:type2`
@@ -2673,6 +2684,7 @@ export type RoutePath =
   | `/openai/news`
   | `/openai/research`
   | `/openalex/:journals/:type?/:ids?`
+  | `/openclaw/releases`
   | `/openrice/:lang/hongkong/explore/chart/:category`
   | `/openrice/:lang/hongkong/offers`
   | `/openrice/:lang/hongkong/promos`
@@ -2763,6 +2775,7 @@ export type RoutePath =
   | `/pingwest/tag/:tag/:type/:option?`
   | `/pingwest/user/:uid/:type?/:option?`
   | `/pinterest/user/:username/:type?`
+  | `/pitchfork/`
   | `/pixabay/search/:q/:order?`
   | `/pixelstech/feed/:topic?`
   | `/pixiv/novel/series/:id`
@@ -3244,6 +3257,7 @@ export type RoutePath =
   | `/south-plus/forum/:fid?`
   | `/southcn/nfapp/column/:column?`
   | `/southcn/nfapp/reporter/:reporter`
+  | `/southseattleemerald/:section?`
   | `/soweather/warn`
   | `/spankbang/new_videos`
   | `/speedrun/games`
@@ -3405,6 +3419,7 @@ export type RoutePath =
   | `/temposmart/estates/:pref?/:district?`
   | `/tenant-shop/chintai/:pref?/:type?`
   | `/tencent/cloud/developer/column/:categoryId?`
+  | `/tencent/hunyuan/research/:lang?`
   | `/tencent/news/author/:mid`
   | `/tencent/pvp/newsindex/:type`
   | `/tencent/qcloud/mlvb/changelog`
@@ -3618,6 +3633,7 @@ export type RoutePath =
   | `/unipd/ilbolive/news`
   | `/uniqlo/new/:country/:category`
   | `/unit-image/films/:type?`
+  | `/unitree/news/:lang?`
   | `/unraid/community-apps`
   | `/unusualwhales/news`
   | `/upc/jsj/:type`
@@ -3668,6 +3684,7 @@ export type RoutePath =
   | `/vertikal/latest`
   | `/vgnlab/`
   | `/vice/topic/:topic/:language?`
+  | `/videogameschronicle/latest`
   | `/vimeo/category/:category/:staffpicks?`
   | `/vimeo/channel/:channel`
   | `/vimeo/user/:username/:cat?`
@@ -4056,6 +4073,8 @@ export type RoutePath =
   | `/zju/math/:type`
   | `/zju/physics/:type`
   | `/zju/sis/:type`
+  | `/zju/zjumaa/exhibition/:type`
+  | `/zju/zjumaa/notice`
   | `/zjut/:type?`
   | `/zjut/cs/:type`
   | `/zjut/da/:type`

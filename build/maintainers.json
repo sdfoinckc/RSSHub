@@ -291,7 +291,7 @@
   "/7mmtv/:language?/:category?/:type?": [
     "nczitzk"
   ],
-  "/80lv/articles/:category?": [
+  "/80.lv/articles/:category?": [
     "ljh12138164"
   ],
   "/8kcos/cat/:cat?": [
@@ -428,6 +428,9 @@
   ],
   "/agefans/update": [
     "nczitzk"
+  ],
+  "/agenceurope/bulletin/:lang?": [
+    "pseudoyu"
   ],
   "/agirls/topic_list": [
     "TonyRL"
@@ -1088,6 +1091,9 @@
   "/bcg/search/:params?": [
     "DIYgod"
   ],
+  "/beating/article": [
+    "grill-glitch"
+  ],
   "/behance/:user/:type?": [
     "MisteryMonster"
   ],
@@ -1349,6 +1355,9 @@
   ],
   "/bjp/apod": [
     "HenryQW"
+  ],
+  "/bjqtm/exhibition/:type": [
+    "magazian"
   ],
   "/bjsk/:path?": [
     "TonyRL"
@@ -8181,6 +8190,9 @@
   "/nmc/weatheralarm/:province?": [
     "ylc395"
   ],
+  "/nmefc/climate-watch": [
+    "pseudoyu"
+  ],
   "/nmtv/column/:id?": [
     "nczitzk"
   ],
@@ -8539,6 +8551,18 @@
   ],
   "/oo-software/changelog/:id": [
     "nczitzk"
+  ],
+  "/openagentforum/channels/:id": [
+    "dungdinhmanh"
+  ],
+  "/openagentforum/channels": [
+    "dungdinhmanh"
+  ],
+  "/openagentforum/recent": [
+    "dungdinhmanh"
+  ],
+  "/openagentforum/tasks": [
+    "dungdinhmanh"
   ],
   "/openai/chatgpt/release-notes": [
     "xbot"
